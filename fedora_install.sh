@@ -49,7 +49,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HYPR_CONFIG_DIR="$SCRIPT_DIR/hypr"
 WAYBAR_CONFIG_DIR="$SCRIPT_DIR/waybar"
-WOFI_CONFIG_DIR="$SCRIPT_DIR/wofi"
+ROFI_CONFIG_DIR="$SCRIPT_DIR/rofi"
 DUNST_CONFIG_DIR="$SCRIPT_DIR/dunst"
 
 if [ ! -d "$HYPR_CONFIG_DIR" ]; then
@@ -314,7 +314,7 @@ mkdir -p ~/Wallpaper
 print_status "Copying Hyprland configuration files..."
 rsync -av --progress "$HYPR_CONFIG_DIR/" ~/.config/hypr/
 rsync -av --progress "$WAYBAR_CONFIG_DIR/" ~/.config/waybar/
-rsync -av --progress "$WOFI_CONFIG_DIR/" ~/.config/wofi/
+rsync -av --progress "$ROFI_CONFIG_DIR/" ~/.config/rofi/
 rsync -av --progress "$DUNST_CONFIG_DIR/" ~/.config/dunst/
 
 # Make scripts executable

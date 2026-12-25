@@ -1,39 +1,47 @@
 {
     "layer": "top",
     "position": "top",
-    "height": 0,
-    "width":  0,
-    "spacing": 0,
+    "height": 36,
+    "spacing": 6,
     "margin-top": 6,
-    "margin-left": 6,
-    "margin-right": 6,
+    "margin-left": 8,
+    "margin-right": 8,
     "modules-left": ["hyprland/workspaces", "hyprland/window"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "custom/nightlight", "bluetooth", "pulseaudio", "custom/power"],
+    "modules-right": [
+        "tray",
+        "custom/nightlight",
+        "bluetooth",
+        "network",
+        "pulseaudio",
+        "battery",
+        "custom/power"
+    ],
 
-"hyprland/workspaces": {
-    "disable-scroll": true,
-    "all-outputs": true,
-    "format": "{icon}",
-    "format-icons": {
-        "default": " ",
-        "active": " ",
-        "urgent": " "
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{icon}",
+        "format-icons": {
+            "default": "○",
+            "active": "●",
+            "urgent": "!"
+        },
+        "persistent-workspaces": {
+            "*": 3
+        }
     },
-    "persistent-workspaces": {
-    "*": 3
-    }
-},
 
     "hyprland/window": {
         "format": "{}",
-        "max-length": 50,
+        "empty-format": "",
+        "max-length": 48,
         "separate-outputs": true
     },
 
     "clock": {
         "format": "{:%H:%M}",
-        "format-alt": "{:%Y-%m-%d %H:%M:%S}",
+        "format-alt": "{:%A, %d %B  %H:%M}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
     },
 
@@ -49,13 +57,41 @@
     "bluetooth": {
         "format": "{icon}",
         "format-icons": {
-            "enabled": "󰂯 On",
-            "disabled": "󰂲 Off",
-            "connected": "󰂰 Connected"
+            "enabled": "󰂯",
+            "disabled": "󰂲",
+            "connected": "󰂱"
         },
         "tooltip-format": "{status}\n{num_connections} connected",
-        "on-click": "blueman-manager",
-        "on-click-right": "rfkill toggle bluetooth && pkill -RTMIN+8 waybar",
+        "on-click": "blueman-manager"
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)",
+        "tooltip-format-ethernet": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Disconnected",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "󰏲",
+            "portable": "󰓃",
+            "car": "󰄛",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "tooltip-format": "{volume}% {desc}",
+        "on-click": "pavucontrol",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
     },
 
     "battery": {
@@ -63,41 +99,11 @@
             "warning": 30,
             "critical": 15
         },
-        "format": "{icon} {capacity}%",
-        "format-charging": "󰂄 {capacity}%",
-        "format-plugged": "󰂄 {capacity}%",
-        "format-alt": "{icon} {time}",
-        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
-    },
-
-    "network": {
-        "format-wifi": "󰤨 {signalStrength}%",
-        "format-ethernet": "󰈀 Connected",
-        "format-linked": "󰈀 {ifname} (No IP)",
-        "format-disconnected": "󰤭 Disconnected",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "tooltip-format-wifi": "{essid} ({signalStrength}%) 󰤨",
-        "tooltip-format-ethernet": "{ifname} 󰈀",
-        "tooltip-format-disconnected": "Disconnected",
-        "max-length": 50
-    },
-
-    "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "󰝟 Muted",
-        "format-icons": {
-            "headphone": "󰋋",         // Headphone icon
-            "hands-free": "󰋎",       // Hands-free headset
-            "headset": "󰋎",          // Headset icon
-            "phone": "󰏲",            // Phone icon
-            "portable": "󰓃",         // Portable speaker
-            "car": "󰄛",              // Car audio
-            "default": ["", "", ""]  // Volume levels: low, medium, high
-        },
-        "on-click": "pavucontrol",
-        "on-scroll-up": "pactl set-sink-volume @DEFAULT_SINK@ +5%",
-        "on-scroll-down": "pactl set-sink-volume @DEFAULT_SINK@ -5%"
+        "format": "{icon}",
+        "format-charging": "󰂄",
+        "format-plugged": "󰂄",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{capacity}% · {timeTo}"
     },
 
     "custom/power": {
@@ -107,6 +113,6 @@
     },
 
     "tray": {
-        "spacing": 10
+        "spacing": 8
     }
 }

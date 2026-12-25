@@ -1,202 +1,128 @@
 * {
-    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
-    font-size: 13px;
+    font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace;
+    font-size: 12px;
     font-weight: 600;
     border: none;
     border-radius: 0;
     min-height: 0;
-    margin: 0;
-    padding: 0;
 }
 
 window#waybar {
     background: transparent;
-    border-radius: 18px;
+    color: #cdd6f4;
 }
 
-/* Workspaces - GNOME 48 Style */
+#workspaces,
+#window,
+#clock,
+#tray,
+#custom-nightlight,
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#custom-power {
+    background: rgba(17, 17, 27, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 0 10px;
+    margin: 0;
+}
+
 #workspaces {
-/*background: #1a1b26;*/
-background: #ffffff;
-margin: 16px;
-padding: 6px 8px;
-border-radius: 18px;
+    padding: 0 6px;
 }
 
 #workspaces button {
-min-width: 18px;
-min-height: 6px;
-background: #4a5568; /* Muted blue-gray */
-border-radius: 50%;
-margin: 3px;
-padding: 0;
-transition: all 0.3s ease;
+    color: #6c7086;
+    background: transparent;
+    border-radius: 8px;
+    padding: 0 7px;
+    min-width: 22px;
+    transition: all 180ms ease;
+}
+
+#workspaces button:hover {
+    color: #cdd6f4;
+    background: rgba(137, 180, 250, 0.10);
 }
 
 #workspaces button.active {
-background: #8b7cf8; /* bright blue-purple */
-min-width: 48px;
-min-height: 6px;
-border-radius: 50px;
+    color: #89b4fa;
+    background: rgba(137, 180, 250, 0.16);
 }
 
-/* Keyframes must be perfectly formatted */
-@keyframes urgent-blink {
-    0% { opacity: 1; }
-    50% { opacity: 1; }
-    51% { opacity: 0.5; }
-    100% { opacity: 0.5; }
+#workspaces button.urgent {
+    color: #f38ba8;
 }
 
-@keyframes urgent-shake {
-    0% { margin-left: 3px; margin-right: 3px; }
-    25% { margin-left: 1px; margin-right: 5px; }
-    75% { margin-left: 5px; margin-right: 1px; }
-    100% { margin-left: 3px; margin-right: 3px; }
-}
-
-/* Window title */
 #window {
-/* color: #8b7cf8; */
-color: #1a1b26;
-background: #ffffff;
-border-radius: 18px;
-padding: 6px 16px;
-margin: 16.5px;
-font-weight: 700;
+    color: #bac2de;
+    padding: 0 12px;
+    margin-left: 6px;
 }
 
-#window.inactive {
-    background: transparent;
-}
-
-/* Clock */
 #clock {
-/* color: #8b7cf8; */
-color: #1a1b26;
-background: #ffffff;
-border-radius: 18px;
-padding: 4px 16px;
-margin: 16px;
-font-weight: 700;
-font-size: 14px;
+    color: #cdd6f4;
+    padding: 0 14px;
 }
 
-.modules-right {
-    padding: 0 6px;
-    margin-right: 6px;
-}
-
-/* Right modules */
-#pulseaudio,
+#custom-nightlight,
 #bluetooth,
 #network,
+#pulseaudio,
 #battery,
-#custom-power,
-#custom-nightlight,
-#custom-theme,
-#tray {
-/* background: #1a1b26; */
-background: #ffffff;
-color: #1a1b26;
-border-radius: 18px;
-padding: 6px 12px;
-margin: 16px 3px;
-transition: all 0.3s ease;
-}
-
-#pulseaudio:hover,
-#network:hover,
-#battery:hover {
-/* background: #2d3748; */
-}
-
-/* Specific module colors - different shades of blue-purple */
-#pulseaudio {
-/* color: #8b7cf8; */
-}
-
-#bluetooth {
-/* color: #8b7cf8; */
-padding: 0 8px;
-}
-
-#bluetooth.disabled {
-/* color: #4a5568; */
-animation: urgent-blink 2s infinite;
-}
-
-#bluetooth.connected {
-/* color: #8b7cf8; */
-}
-
-#custom-nightlight {
-border-radius: 18px;
-}
-
-#custom-nightlight.enabled {
-/* color: #c7d2fe; */
-}
-
-#custom-nightlight.disabled {
-/* color: #4a5568; */
-}
-
-#custom-theme {
-border-radius: 18px;
-}
-
 #custom-power {
-background: #ffffff;
-color: #4a5568;
-font-weight: 900;
+    color: #bac2de;
+    min-width: 18px;
 }
 
-#network {
-/* color: #93c5fd; */
+#custom-nightlight.enabled,
+#bluetooth.connected,
+#battery.charging,
+#battery.plugged {
+    color: #89b4fa;
 }
 
-#network.disconnected {
-/* color: #64748b; */
-}
-
-#battery {
-/* color: #7c3aed; */
-}
-
-#battery.charging {
-/* color: #10b981; */
+#network.disconnected,
+#battery.critical {
+    color: #f38ba8;
 }
 
 #battery.warning {
-/* color: #f59e0b; */
+    color: #f9e2af;
 }
 
-#battery.critical {
-color: #ef4444; /* red accent for critical */
-animation: urgent-blink 1s infinite;
+#custom-power {
+    color: #f38ba8;
 }
 
-/* Tray */
+#custom-nightlight:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover,
+#custom-power:hover {
+    background: rgba(30, 30, 46, 0.96);
+}
+
 #tray {
-background: #ffffff;
-border-radius: 18px;
+    padding: 0 8px;
 }
 
 #tray > .passive {
--gtk-icon-effect: dim;
+    -gtk-icon-effect: dim;
 }
 
 #tray > .needs-attention {
--gtk-icon-effect: highlight;
-background-color: #6366f1;
+    -gtk-icon-effect: highlight;
+    background: rgba(243, 139, 168, 0.18);
 }
 
-/* Tooltips */
 tooltip {
-    background: #1a1b26; /* dark blue-purple base */
-    color: #e2e8f0; /* light blue-purple text */
-    border: 1px solid #4a5568; /* muted blue-purple border */
-    border-radius: 8px;
+    background: rgba(17, 17, 27, 0.96);
+    color: #cdd6f4;
+    border: 1px solid rgba(137, 180, 250, 0.24);
+    border-radius: 10px;
     padding: 8px;
 }
